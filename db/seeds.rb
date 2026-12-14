@@ -100,8 +100,9 @@ products.each do |attributes|
   )
 
   product.assign_attributes(attributes)
+  product.save!
 
-  if image_filename && !product.image.attached?
+  if image_filename
     image_path = Rails.root.join(
       "app/assets/images/products",
       image_filename
@@ -111,14 +112,19 @@ products.each do |attributes|
       raise "找不到商品圖片：#{image_path}"
     end
 
-    product.image.attach(
-      io: File.open(image_path),
-      filename: image_filename,
-      content_type: "image/webp"
-    )
-  end
+    # 移除舊附件，重新建立圖片
+    product.image.detach if product.image.attached?
 
-  product.save!
+    File.open(image_path, "rb") do |file|
+      product.image.attach(
+        io: file,
+        filename: image_filename,
+        content_type: "image/webp"
+      )
+    end
+
+    puts "更新商品圖片：#{product.title}"
+  end
 end
 
 # 展示用訂單 Seed
