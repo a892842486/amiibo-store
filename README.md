@@ -4,7 +4,7 @@
 包含商品瀏覽、購物車、訂單管理與後台功能。
 
 專案實作 Devise 驗證、AASM 訂單狀態機、
-AWS S3 圖片儲存、Action Mailer 與 i18n 多語系切換。
+Action Mailer 與 i18n 多語系切換。
 
 開發過程中曾遇到 Bootstrap 與 Rails 8 相容性問題，
 最終改以 Tailwind CSS 重構前端並完成部署。
@@ -43,7 +43,7 @@ AWS S3 圖片儲存、Action Mailer 與 i18n 多語系切換。
 - 中英文 i18n 多語系切換
 
 ### Admin Dashboard（後台）
-- 商品 CRUD（含圖片上傳至 AWS S3）
+- 商品 CRUD
 - 訂單列表管理
 - 訂單狀態流轉操作（付款確認、出貨、取消）
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 | 認證 | Devise |
 | 狀態機 | AASM |
 | 信件 | Action Mailer |
-| 檔案儲存 | Active Storage + AWS S3 |
+| 檔案儲存 | Active Storage |
 | Frontend | Tailwind CSS |
 | 部署 | Render |
 
@@ -176,11 +176,6 @@ git clone https://github.com/a892842486/amiibo-store.git
 cd amiibo-store
 bundle install
 ```
-
-### 環境變數設定（選填）
-
-本機開發不需要設定即可正常執行。
-若需測試 AWS S3 圖片上傳功能，複製範例檔並填入金鑰：
 
 ```bash
 cp .env.example .env
